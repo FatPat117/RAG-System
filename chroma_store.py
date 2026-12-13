@@ -40,7 +40,11 @@ def search(query_embedding, top_k = 5):
     """Search the database for the most relevant chunks"""
 
     #Get the top k chunks based on the cosine similarity between the query embedding and the chunk embeddings
-    results = collection.query(query_embeddings=[query_embedding], n_results=top_k, include=["distances"],)
+    results = collection.query(
+        query_embeddings=[query_embedding],
+        n_results=top_k,
+        include=["documents", "metadatas", "distances"],
+    )
     return results
 
 def delete_chunks(source):

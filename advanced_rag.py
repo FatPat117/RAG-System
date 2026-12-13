@@ -15,7 +15,7 @@ def build_rag(text, source):
     embedded_chunks = embed_chunks(chunks)
 
     #Add the chunks to the database
-    add_chunks(embedded_chunks)s
+    add_chunks(embedded_chunks)
 
     return embedded_chunks
 
@@ -30,17 +30,9 @@ def query_rag(query, top_k = 5):
     semantic_results = chroma_search(query_embedding, top_k)
 
     candidates = []
-    documents = (
-        semantic_results["documents"][0],
-    )
-
-    metadatas = (
-        semantic_results["metadatas"][0],
-    )
-
-    distances = (
-        semantic_results["distances"][0],
-    )
+    documents = semantic_results["documents"][0]
+    metadatas = semantic_results["metadatas"][0]
+    distances = semantic_results["distances"][0]
 
     for i in range(len(documents)):
         text = documents[i]

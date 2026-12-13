@@ -32,18 +32,18 @@ def keyword_score(query, text):
 
 def hybrid_search(query, chunks, top_k = 5, semantic_weight = 0.7 , keyword_weight = 0.3):
     """Perform a hybrid search on a list of chunks"""
-   query_embedding = create_embedding(query)
-   results = []
-   for chunk in chunks:
-    semantic_score = cosine_similarity(query_embedding, chunk["embedding"])
-    keyword_score = keyword_score(query, chunk["text"])
-    combined_score = semantic_weight * semantic_score + keyword_weight * keyword_score
-    results.append({
-        "text": chunk["text"],
-        "source": chunk["source"],
-        "chunk_id": chunk["chunk_id"],
-        "semantic_score": semantic_score,
-        "keyword_score": keyword_score,
-        "combined_score": combined_score,
-    })
-   return sorted(results, key=lambda x: x["combined_score"], reverse=True)[:top_k]
+    query_embedding = create_embedding(query)
+    results = []
+    for chunk in chunks:
+        semantic_score = cosine_similarity(query_embedding, chunk["embedding"])
+        keyword = keyword_score(query, chunk["text"])
+        combined_score = semantic_weight * semantic_score + keyword_weight * keyword
+        results.append({
+            "text": chunk["text"],
+            "source": chunk["source"],
+            "chunk_id": chunk["chunk_id"],
+            "semantic_score": semantic_score,
+            "keyword_score": keyword,
+            "combined_score": combined_score,
+        })
+    return sorted(results, key=lambda x: x["combined_score"], reverse=True)[:top_k]

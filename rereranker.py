@@ -8,7 +8,7 @@ load_dotenv()
 #Create a client communicate with Ollama API
 client = OpenAI(base_url=os.getenv("BASE_URL"), api_key=os.getenv("API_KEY"))
 
-def rerank_results(query, candidates, top_k = 3):
+def rerank_chunks(query, candidates, top_k = 3):
     """Rerank a list of candidates based on the query"""
     scored = []
 

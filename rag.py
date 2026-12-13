@@ -1,6 +1,6 @@
 from retriever import load_documents
 from similarity import cosine_similarity
-from test_embedding import create_embedding
+from embeddings import create_embedding
 
 from openai import OpenAI
 from dotenv import load_dotenv

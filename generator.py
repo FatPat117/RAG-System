@@ -16,6 +16,11 @@ def generate_answer(query,results):
     Query: {query}
     Context: {context}
     Answer the question based on the context.
+    Rules:
+    1. Use only the provided context to answer the question.
+    2. Do not invent or hallucinate information.
+    3. If the answer is not present in the context, say "I don't know".
+    4. Give a concise answer with the most relevant information.
     """
     response = client.chat.completions.create(
         model=os.getenv("MODEL"),

@@ -3,7 +3,9 @@ import chromadb
 
 client = chromadb.PersistentClient(path="./chroma_db")
 
-collection = client.get_or_create_collection(name="documents")
+collection = client.get_or_create_collection(name="documents", metadata={
+        "hnsw:space": "cosine"
+    } )
 
 def add_chunks(chunks):
     """Add a list of chunks to the database"""
@@ -34,9 +36,11 @@ def add_chunks(chunks):
         metadatas=metadatas,
     )
 
-def retrieve_chunks(query, top_k = 5):
-    """Retrieve the most relevant chunks from the database"""
-    results = collection.query(query_texts=[query], n_results=top_k, include=["distances"])
+def search(query_embedding, top_k = 5):
+    """Search the database for the most relevant chunks"""
+
+    #Get the top k chunks based on the cosine similarity between the query embedding and the chunk embeddings
+    results = collection.query(query_embeddings=[query_embedding], n_results=top_k, include=["distances"],)
     return results
 
 def delete_chunks(source):

@@ -1,3 +1,4 @@
+from model_options import completion_options
 from openai import OpenAI
 from dotenv import load_dotenv
 import os
@@ -23,7 +24,7 @@ def generate_answer(query,results):
     4. Give a concise answer with the most relevant information.
     """
     response = client.chat.completions.create(
-        model=os.getenv("MODEL"),
+        **completion_options(),
         messages=[{"role": "user", "content": prompt}],
     )
-    return response.choices[0].message.content.strip()
+    return response.choices[0].message.content.rsplit("</think>", 1)[-1].strip()

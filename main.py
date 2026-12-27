@@ -4,13 +4,12 @@ from advanced_rag import build_rag, query_rag
 
 from generator import generate_answer
 
-DOCUMENT_PATH = (Path("knowledge") / "python.txt")
+KNOWLEDGE = Path(__file__).resolve().parent / "knowledge"
 
 def main():
-    text = DOCUMENT_PATH.read_text(encoding="utf-8")
-
     print("Building RAG...")
-    build_rag(text, "python.txt")
+    for document in sorted(KNOWLEDGE.glob("*.txt")):
+        build_rag(document.read_text(encoding="utf-8"), document.name)
 
     print("RAG built successfully")
 

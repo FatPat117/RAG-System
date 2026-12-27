@@ -2,3 +2,4 @@ openai
 python-dotenv
 datetime
 numpy
+chromadb

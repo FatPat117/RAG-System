@@ -6,6 +6,8 @@ def create_chunks(
     chunk_overlap=50
 ):
     """Create chunks of text from a source document"""
+    if not 0 <= chunk_overlap < chunk_size:
+        raise ValueError("Expected 0 <= chunk_overlap < chunk_size")
     words = text.split()
     chunks = []
 
@@ -19,6 +21,8 @@ def create_chunks(
             "source": source,
             "chunk_id": chunk_id,
         })
+        if end >= len(words):
+            break
         chunk_id += 1
         start = end - chunk_overlap
     return chunks

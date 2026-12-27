@@ -1,3 +1,4 @@
+from model_options import completion_options
 from openai import OpenAI
 from dotenv import load_dotenv
 import os
@@ -27,12 +28,12 @@ def rerank_chunks(query, candidates, top_k = 3):
         DO NOT EXPLAIN YOUR REASONING OR PROVIDE ANY OTHER TEXT THAN THE SCORE.
         """
         response = client.chat.completions.create(
-            model=os.getenv("RERANKER_MODEL"),
+            **completion_options(os.getenv("RERANKER_MODEL")),
             messages=[{"role": "user", "content": prompt}],
             temperature=0,
 
         )
-        score_text = response.choices[0].message.content.strip()
+        score_text = response.choices[0].message.content.rsplit("</think>", 1)[-1].strip()
         try: 
             score = float(score_text)
         except ValueError:

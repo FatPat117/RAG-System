@@ -11,7 +11,13 @@ def evaluate_retrieval(results, expected_chunk_id):
     else:
         relevant = {expected_chunk_id}
 
-    retrieved = {chunk["chunk_id"] for chunk in results}
+    # Use (source, chunk_id) pairs for multi-document evaluations.
+    if isinstance(expected_chunk_id, tuple) and len(expected_chunk_id) == 2 and isinstance(expected_chunk_id[0], str):
+        relevant = {expected_chunk_id}
+    if any(isinstance(item, tuple) for item in relevant):
+        retrieved = {(chunk["source"], chunk["chunk_id"]) for chunk in results}
+    else:
+        retrieved = {chunk["chunk_id"] for chunk in results}
     true_positives = len(relevant & retrieved)
 
     precision = true_positives / len(retrieved) if retrieved else 0.0

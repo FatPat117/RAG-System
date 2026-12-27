@@ -15,7 +15,8 @@ def build_rag(text, source):
     embedded_chunks = embed_chunks(chunks)
 
     #Add the chunks to the database
-    add_chunks(embedded_chunks)
+    if embedded_chunks:
+        add_chunks(embedded_chunks)
 
     return embedded_chunks
 

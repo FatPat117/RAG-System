@@ -1,3 +1,4 @@
+from pathlib import Path
 import numpy as np
 
 from embeddings import embed_chunks , create_embedding
@@ -47,3 +48,15 @@ def hybrid_search(query, chunks, top_k = 5, semantic_weight = 0.7 , keyword_weig
             "combined_score": combined_score,
         })
     return sorted(results, key=lambda x: x["combined_score"], reverse=True)[:top_k]
+
+
+def load_documents():
+    folder = Path(__file__).resolve().parent / "knowledge"
+    return {file.name: file.read_text(encoding="utf-8") for file in folder.glob("*.txt")}
+
+
+def retrieve(question):
+    for name, content in load_documents().items():
+        if question.lower() in content.lower():
+            return name, content
+    return None, None
